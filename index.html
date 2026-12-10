@@ -1,16 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Freedom Ledger</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ledger">
-<meta name="theme-color" content="#050605">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>
@@ -691,8 +680,7 @@ main{padding-bottom:calc(max(16px, env(safe-area-inset-bottom, 0px)) + 96px)!imp
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 </style>
-</head>
-<body>
+
 <div class="splash" id="splash" role="status" aria-label="Freedom Ledger is loading">
   <div class="splash-core">
     <div class="splash-logo" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><span class="reactor"></span></div>
@@ -2579,5 +2567,3 @@ if (MODE === "pwa" && "serviceWorker" in navigator) navigator.serviceWorker.regi
 window.addEventListener("online", () => { hud(); });
 window.addEventListener("offline", () => { hud(); });
 </script>
-</body>
-</html>
