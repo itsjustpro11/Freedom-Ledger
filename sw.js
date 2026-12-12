@@ -1,7 +1,7 @@
 // Freedom Ledger offline cache. The app opens from the phone's saved copy at once (no waiting on a
 // weak signal) and fetches the newest version in the background for next time.
 // Market data (Alpha Vantage, Frankfurter) is never cached here; the app keeps its own copy.
-const CACHE = "ledger-20261212113752";
+const CACHE = "ledger-20261212121105";
 const FONTS = "ledger-fonts";   // kept across app updates so fonts survive with no signal
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 // A hanging request on a weak signal counts as offline after this long.
