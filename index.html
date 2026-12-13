@@ -8,6 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>/* Light themes need dark status-bar text (iPhone reads this when the app opens). */
+try{var _k=(JSON.parse(localStorage.getItem("freedomLedger.v1")||"{}").settings||{}).skin;
+if(_k==="auto")_k=matchMedia("(prefers-color-scheme: dark)").matches?"night":"glass";
+if(["glass","paper","ivory"].indexOf(_k)>=0)document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content="default";}catch(e){}</script>
 <meta name="apple-mobile-web-app-title" content="Ledger">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,7 +21,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>
 /* Apply the saved skin before anything is drawn, so the splash screen opens in your colours. */
-try { var _s = JSON.parse(localStorage.getItem("freedomLedger.v1") || "{}"); if (_s.settings && _s.settings.skin) document.documentElement.dataset.skin = _s.settings.skin; } catch (e) {}
+try { var _s = JSON.parse(localStorage.getItem("freedomLedger.v1") || "{}"); if (_s.settings && _s.settings.skin){ var de = document.documentElement, sk = _s.settings.skin;
+  if (sk === "auto") sk = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "glass";
+  de.dataset.skin = sk; de.dataset.tone = ["glass","paper","ivory"].indexOf(sk) >= 0 ? "light" : "dark";
+  if (["glass","night","paper","ivory"].indexOf(sk) >= 0) de.dataset.ui = "ios"; } } catch (e) {}
 /* Some phone frames ignore the viewport setting and lay the page out at desktop width, then shrink it.
    If that happens, scale the page so one CSS pixel is one screen pixel again and use the phone layout. */
 (function(){ var de = document.documentElement;
@@ -450,6 +457,193 @@ body{transition:background-color .4s}
 :root[data-skin="amethyst"]{--display:"Cinzel", Georgia, serif}
 :root[data-skin="ocean"]{--rise:vaultRise}
 :root[data-skin="rose"]{--rise:vaultRise}
+
+
+/* ===== iPhone-style themes ===== */
+:root[data-skin="glass"]{
+  --acc-rgb:0,122,255; --hot-rgb:0,122,255;
+  --bg:#f2f2f7; --surface:#ffffff; --sunk:#f2f2f7; --line:rgba(60,60,67,.16); --line-hi:rgba(0,122,255,.45);
+  --ink:#000000; --muted:#8a8a8e; --accent:#007aff; --accent-ink:#ffffff;
+  --gold:#ff9500; --good:#34c759; --warn:#ff9500; --bad:#ff3b30; --hot:#34c759;
+  --glow:none; --rail-bg:#f2f2f7; --sheet-bg:#f2f2f7; --opt:#ffffff;
+  --prim:linear-gradient(160deg,#4aa3ff,#007aff 60%,#0060d6); --fill:#007aff; --core:#ffffff; --core2:#007aff;
+  --material:rgba(250,250,252,.8); --seg-on:#ffffff; --key:#ffffff; --keyon:#bcc0c7; --keybg:#d1d4da;
+  color-scheme:light;
+}
+.sw-glass{background:#f2f2f7;border-color:rgba(127,127,127,.25)!important}
+.sw-glass i{left:14px;top:22px;width:40px;height:40px;border-radius:23%;background:linear-gradient(160deg,#4aa3ff,#007aff 60%,#0060d6)}
+.sw-glass em{background:#007aff;height:8px}
+:root[data-skin="night"]{
+  --acc-rgb:10,132,255; --hot-rgb:10,132,255;
+  --bg:#000000; --surface:#1c1c1e; --sunk:#2c2c2e; --line:rgba(84,84,88,.55); --line-hi:rgba(10,132,255,.45);
+  --ink:#ffffff; --muted:#98989f; --accent:#0a84ff; --accent-ink:#ffffff;
+  --gold:#ffd60a; --good:#30d158; --warn:#ff9f0a; --bad:#ff453a; --hot:#30d158;
+  --glow:none; --rail-bg:#000000; --sheet-bg:#1c1c1e; --opt:#1c1c1e;
+  --prim:linear-gradient(160deg,#4aa3ff,#0a84ff 60%,#0060d6); --fill:#0a84ff; --core:#ffffff; --core2:#0a84ff;
+  --material:rgba(37,37,40,.78); --seg-on:#636366; --key:#5c5c60; --keyon:#3a3a3c; --keybg:#2c2c2e;
+  color-scheme:dark;
+}
+.sw-night{background:#000000;border-color:rgba(127,127,127,.25)!important}
+.sw-night i{left:14px;top:22px;width:40px;height:40px;border-radius:23%;background:linear-gradient(160deg,#4aa3ff,#0a84ff 60%,#0060d6)}
+.sw-night em{background:#0a84ff;height:8px}
+:root[data-skin="paper"]{
+  --acc-rgb:0,0,0; --hot-rgb:0,0,0;
+  --bg:#f2f2f7; --surface:#ffffff; --sunk:#f2f2f7; --line:rgba(60,60,67,.16); --line-hi:rgba(0,0,0,.45);
+  --ink:#000000; --muted:#8a8a8e; --accent:#000000; --accent-ink:#ffffff;
+  --gold:#ff9500; --good:#34c759; --warn:#ff9500; --bad:#ff3b30; --hot:#34c759;
+  --glow:none; --rail-bg:#f2f2f7; --sheet-bg:#f2f2f7; --opt:#ffffff;
+  --prim:linear-gradient(160deg,#3a3a3c,#000 70%); --fill:#000000; --core:#ffffff; --core2:#000000;
+  --material:rgba(250,250,252,.8); --seg-on:#ffffff; --key:#ffffff; --keyon:#bcc0c7; --keybg:#d1d4da;
+  color-scheme:light;
+}
+.sw-paper{background:#f2f2f7;border-color:rgba(127,127,127,.25)!important}
+.sw-paper i{left:14px;top:22px;width:40px;height:40px;border-radius:23%;background:linear-gradient(160deg,#3a3a3c,#000 70%)}
+.sw-paper em{background:#000000;height:8px}
+:root[data-skin="ivory"]{
+  --acc-rgb:162,120,30; --hot-rgb:162,120,30;
+  --bg:#f6f1e7; --surface:#fffdf8; --sunk:#efe8da; --line:rgba(60,60,67,.16); --line-hi:rgba(162,120,30,.45);
+  --ink:#000000; --muted:#857b69; --accent:#a2781e; --accent-ink:#ffffff;
+  --gold:#a2781e; --good:#34c759; --warn:#ff9500; --bad:#ff3b30; --hot:#34c759;
+  --glow:none; --rail-bg:#f6f1e7; --sheet-bg:#f6f1e7; --opt:#fffdf8;
+  --prim:linear-gradient(160deg,#e3bf6a,#a2781e 65%,#7d5c14); --fill:#a2781e; --core:#ffffff; --core2:#a2781e;
+  --material:rgba(250,250,252,.8); --seg-on:#ffffff; --key:#ffffff; --keyon:#bcc0c7; --keybg:#d1d4da;
+  color-scheme:light;
+}
+.sw-ivory{background:#f6f1e7;border-color:rgba(127,127,127,.25)!important}
+.sw-ivory i{left:14px;top:22px;width:40px;height:40px;border-radius:23%;background:linear-gradient(160deg,#e3bf6a,#a2781e 65%,#7d5c14)}
+.sw-ivory em{background:#a2781e;height:8px}
+.sw-auto{background:linear-gradient(90deg,#f2f2f7 50%,#000 50%);border-color:rgba(127,127,127,.25)!important}
+.sw-auto i{left:14px;top:22px;width:40px;height:40px;border-radius:23%;background:linear-gradient(160deg,#4aa3ff,#007aff 60%,#0060d6)}
+.sw-auto em{background:#0a84ff}
+
+:root[data-ui="ios"]{--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; --rise:platRise}
+:root[data-ui="ios"] body{font-size:17px;line-height:1.35;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+:root[data-ui="ios"] h1,:root[data-ui="ios"] h2,:root[data-ui="ios"] h3{text-transform:none;letter-spacing:-.01em}
+:root[data-ui="ios"] h2{font-size:2.1rem;font-weight:700;letter-spacing:.003em;background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+:root[data-ui="ios"] h3{font-size:1.2rem;font-weight:700;color:var(--ink)}
+:root[data-ui="ios"] .eyebrow{font-family:var(--body);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted);opacity:1}
+:root[data-ui="ios"] .eyebrow::before{content:none}
+:root[data-ui="ios"] .page-head p{font-size:1rem}
+:root[data-ui="ios"] .num,:root[data-ui="ios"] td.n{font-variant-numeric:tabular-nums}
+/* cards: flat, rounded, no frames or glows */
+:root[data-ui="ios"] .panel,:root[data-ui="ios"] .goal,:root[data-ui="ios"] .panel.lit,:root[data-ui="ios"] .goal.lit{background:var(--surface);border:0;border-radius:16px;box-shadow:none}
+:root[data-ui="ios"] .panel::before,:root[data-ui="ios"] .panel::after,:root[data-ui="ios"] .goal::before,:root[data-ui="ios"] .goal::after{display:none}
+:root[data-ui="ios"] .v,:root[data-ui="ios"] .net,:root[data-ui="ios"] .gauge .in b,:root[data-ui="ios"] .date-badge b,:root[data-ui="ios"] .lit .v,:root[data-ui="ios"] .lit .net{text-shadow:none!important}
+:root[data-ui="ios"] .bar>i,:root[data-ui="ios"] .lit .bar>i,:root[data-ui="ios"] .gauge,:root[data-ui="ios"] .lit .gauge,:root[data-ui="ios"] .day.hit,:root[data-ui="ios"] .lit .day.hit{box-shadow:none!important}
+:root[data-ui="ios"] .stat .v,:root[data-ui="ios"] .hero .net,:root[data-ui="ios"] .gauge .in b,:root[data-ui="ios"] .readout b,:root[data-ui="ios"] .kv b,:root[data-ui="ios"] .goal .big,:root[data-ui="ios"] .pad-amt,:root[data-ui="ios"] .pnl b,:root[data-ui="ios"] .day .dn,:root[data-ui="ios"] .date-badge b{font-family:var(--round);font-weight:700;letter-spacing:-.01em}
+:root[data-ui="ios"] .stat .v{font-size:1.75rem}
+:root[data-ui="ios"] .readout div,:root[data-ui="ios"] .ro-link{border-left:0;padding-left:0}
+:root[data-ui="ios"] .readout span,:root[data-ui="ios"] .pnl span,:root[data-ui="ios"] .field,:root[data-ui="ios"] .g-field,:root[data-ui="ios"] .hcal .wd,:root[data-ui="ios"] th,:root[data-ui="ios"] .topinfo,:root[data-ui="ios"] .date-badge span,:root[data-ui="ios"] .gauge .in span,:root[data-ui="ios"] .splash-tag,:root[data-ui="ios"] .splash-msg{font-family:var(--body);letter-spacing:0;text-transform:none}
+:root[data-ui="ios"] .readout span,:root[data-ui="ios"] .field,:root[data-ui="ios"] .g-field,:root[data-ui="ios"] th,:root[data-ui="ios"] .gauge .in span{font-size:.8rem;font-weight:400;color:var(--muted)}
+:root[data-ui="ios"] th{opacity:1;border-bottom:.5px solid var(--line)}
+:root[data-ui="ios"] td,:root[data-ui="ios"] tbody tr:hover td{border-bottom:.5px solid var(--line);background:transparent}
+:root[data-ui="ios"] tfoot td{border-top:.5px solid var(--line)}
+/* buttons and controls */
+:root[data-ui="ios"] .btn{font-family:var(--body);text-transform:none;letter-spacing:-.01em;font-size:.94rem;font-weight:600;border:0;border-radius:10px;background:rgba(var(--acc-rgb),.12);color:var(--accent);padding:8px 14px;box-shadow:none}
+:root[data-ui="ios"] .btn:hover{background:rgba(var(--acc-rgb),.18);box-shadow:none}
+:root[data-ui="ios"] .btn.primary{clip-path:none;background:var(--accent);color:var(--accent-ink);border-radius:12px;filter:none}
+:root[data-ui="ios"] .btn.primary:hover{filter:brightness(1.08)}
+:root[data-ui="ios"] .btn.ghost{background:transparent;color:var(--muted)}
+:root[data-ui="ios"] .btn.ghost:hover{color:var(--bad)}
+:root[data-ui="ios"] .seg{border:0;border-radius:9px;background:rgba(118,118,128,.14);padding:2px;gap:0}
+:root[data-ui="ios"] .seg button,:root[data-ui="ios"] .pad-mode button,:root[data-ui="ios"] .pad-pay button{font-family:var(--body);text-transform:none;letter-spacing:-.01em;font-size:.84rem;font-weight:600;color:var(--ink);border-radius:7px;padding:7px 12px;background:transparent;box-shadow:none}
+:root[data-ui="ios"] .seg button[aria-pressed="true"],:root[data-ui="ios"] .pad-mode button[aria-pressed="true"],:root[data-ui="ios"] .pad-pay button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+:root[data-ui="ios"] .pad.add .pad-mode button[data-pmode="add"][aria-pressed="true"],:root[data-ui="ios"] .pad.debt.sub .pad-mode button[data-pmode="sub"][aria-pressed="true"]{color:var(--good)}
+:root[data-ui="ios"] .pad.sub:not(.debt) .pad-mode button[data-pmode="sub"][aria-pressed="true"],:root[data-ui="ios"] .pad.debt.add .pad-mode button[data-pmode="add"][aria-pressed="true"]{color:var(--bad)}
+:root[data-ui="ios"] .subnav{align-self:stretch;display:flex}
+:root[data-ui="ios"] .subnav button{flex:1}
+:root[data-ui="ios"] .field input,:root[data-ui="ios"] .field select,:root[data-ui="ios"] .ht-inline input,:root[data-ui="ios"] .stepper input{background:var(--sunk);border:0;border-radius:10px;font-family:var(--body);color:var(--ink)}
+:root[data-ui="ios"] .cell{border-radius:8px;font-family:var(--body)}
+:root[data-ui="ios"] .cell:focus{background:var(--sunk)}
+:root[data-ui="ios"] .cell:focus,:root[data-ui="ios"] .field input:focus,:root[data-ui="ios"] .field select:focus,:root[data-ui="ios"] .field textarea:focus{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.25)!important;border-color:transparent!important}
+:root[data-ui="ios"] .chip{font-family:var(--body);text-transform:none;letter-spacing:0;border:0;border-radius:6px;font-size:.75rem;font-weight:600;padding:2px 8px;background:rgba(120,120,128,.14)}
+:root[data-ui="ios"] .chip.good,:root[data-ui="ios"] .chip.cash{background:color-mix(in srgb,var(--good) 16%,transparent)}
+:root[data-ui="ios"] .chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+:root[data-ui="ios"] .chip.warn{background:color-mix(in srgb,var(--warn) 16%,transparent)}
+:root[data-ui="ios"] .chip.gold,:root[data-ui="ios"] .chip.card{background:rgba(var(--acc-rgb),.12)}
+:root[data-ui="ios"] .bar{height:8px;border:0;border-radius:99px;background:rgba(120,120,128,.18)}
+:root[data-ui="ios"] .bar>i{border-radius:99px;background:var(--accent)}
+:root[data-ui="ios"] .bar.gold>i{background:var(--gold)}
+:root[data-ui="ios"] .bar.over>i{background:var(--bad)}
+:root[data-ui="ios"] .bar em{background:var(--ink)}
+:root[data-ui="ios"] .stack{border:0;border-radius:6px}
+/* activity-ring style gauge */
+:root[data-ui="ios"] .gauge{background:radial-gradient(circle,var(--surface) 0 63%,transparent 64%),conic-gradient(var(--accent) calc(var(--p)*1%),rgba(var(--acc-rgb),.16) 0)}
+:root[data-ui="ios"] .gauge::before,:root[data-ui="ios"] .gauge::after{display:none}
+/* app icon instead of the glowing reactor */
+:root[data-ui="ios"] .reactor,:root[data-ui="ios"] .reactor.lit{background:var(--prim);border-radius:23%;-webkit-mask:none;mask:none;filter:none;animation:none!important;position:relative}
+:root[data-ui="ios"] .reactor::after{content:"";position:absolute;inset:26%;border-radius:50%;border:2.5px solid rgba(255,255,255,.95)}
+:root[data-ui="ios"] .brand h1{font-size:1.05rem;letter-spacing:-.01em}
+:root[data-ui="ios"] .brand small{font-family:var(--body);letter-spacing:0;text-transform:none;color:var(--muted);opacity:1}
+:root[data-ui="ios"] .topinfo{font-size:.8rem}
+:root[data-ui="ios"] .topinfo #fxline{font-weight:600}
+:root[data-ui="ios"] .note{border-left:0;border-radius:12px;background:rgba(var(--acc-rgb),.08);color:var(--ink)}
+:root[data-ui="ios"] .banner{border:0;border-radius:14px;background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+:root[data-ui="ios"] .tips li{border:0;border-radius:12px;background:var(--sunk)}
+:root[data-ui="ios"] .tips li::before{font-family:var(--round);font-weight:700}
+:root[data-ui="ios"] .date-badge{border:0;border-radius:10px;background:var(--sunk)}
+:root[data-ui="ios"] .day{border:0;border-radius:12px;background:var(--sunk)}
+:root[data-ui="ios"] .day:hover{box-shadow:none;border:0}
+:root[data-ui="ios"] .day.hit{background:color-mix(in srgb,var(--good) 24%,var(--surface))}
+:root[data-ui="ios"] .day.miss{background:color-mix(in srgb,var(--bad) 18%,var(--surface))}
+:root[data-ui="ios"] .day .nd{box-shadow:none}
+:root[data-ui="ios"] .hnote{border-bottom:.5px solid var(--line)}
+:root[data-ui="ios"] svg.chart text{font-family:var(--body)}
+:root[data-ui="ios"] .skin-card{border:0;background:var(--surface);border-radius:14px}
+:root[data-ui="ios"] .skin-card[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+:root[data-ui="ios"] .skin-card b{font-family:var(--body)}
+:root[data-ui="ios"] .skin-next{font-family:var(--body);text-transform:none;letter-spacing:0}
+:root[data-ui="ios"] #importBox{background:var(--sunk)!important;border:0!important}
+/* frosted materials: menu, menu button, toast */
+:root[data-ui="ios"] .glassy,:root[data-ui="ios"] .dock-btn.glassy{background:var(--material);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.16)}
+:root[data-ui="ios"] .dock-btn{font-family:var(--body);text-transform:none;letter-spacing:-.01em;font-size:1rem;font-weight:600}
+:root[data-ui="ios"] .burger{background:var(--accent);box-shadow:none}
+:root[data-ui="ios"] .burger::before,:root[data-ui="ios"] .burger::after{background:var(--accent-ink)}
+:root[data-ui="ios"] .menu{border-radius:14px;padding:6px}
+:root[data-ui="ios"] .menu .nav a{font-family:var(--body);text-transform:none;letter-spacing:-.02em;font-size:1.06rem;font-weight:400;color:var(--ink);border:0;border-radius:9px;padding:11px 12px}
+:root[data-ui="ios"] .menu .nav a:hover{background:rgba(120,120,128,.12);border:0}
+:root[data-ui="ios"] .menu .nav a[aria-current="page"]{background:rgba(var(--acc-rgb),.14);color:var(--accent);font-weight:600;box-shadow:none;border:0}
+:root[data-ui="ios"] .menu .foot{border-top:.5px solid var(--line);font-family:var(--body);letter-spacing:0}
+:root[data-ui="ios"] .toast{background:var(--material);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid var(--line);font-weight:600}
+/* the × quick button */
+:root[data-ui="ios"] .q-main{background:var(--material);border:.5px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+:root[data-ui="ios"] .q-opt{border:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+:root[data-ui="ios"] .q-add{background:var(--good)}
+:root[data-ui="ios"] .q-sub{background:var(--bad)}
+/* sheets: number pad (keypad style), day card, detail sheet */
+:root[data-ui="ios"] .pad-card,:root[data-ui="ios"] .glass-card{background:var(--keybg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+:root[data-ui="ios"] .glass-card{background:var(--sheet-bg);border-radius:16px}
+:root[data-ui="ios"] .glass-card::before{display:none}
+:root[data-ui="ios"] .pad-card{border-radius:12px 12px 0 0;padding-top:22px}
+:root[data-ui="ios"] .pad-card::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(120,120,128,.45)}
+@media (min-width:600px){ :root[data-ui="ios"] .pad-card{border-radius:16px} }
+:root[data-ui="ios"] .pad-keys{gap:6px}
+:root[data-ui="ios"] .pad-keys button{height:50px;border:0;border-radius:8px;background:var(--key);color:var(--ink);font-family:var(--body);font-size:1.6rem;font-weight:400;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+:root[data-ui="ios"] .pad-keys button:active{background:var(--keyon)}
+:root[data-ui="ios"] .pad-enter{border-radius:12px!important}
+:root[data-ui="ios"] .pad-title{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:.95rem;font-weight:600;color:var(--ink)}
+:root[data-ui="ios"] .pad-sub{color:var(--muted)}
+:root[data-ui="ios"] .g-field input,:root[data-ui="ios"] .g-field textarea,:root[data-ui="ios"] .pad-debtsel select{background:var(--surface);border:0;border-radius:12px;box-shadow:none;color:var(--ink)}
+:root[data-ui="ios"] .g-field .g-amt{font-family:var(--round)}
+:root[data-ui="ios"] .g-btn{border:0;background:rgba(120,120,128,.16);color:var(--muted);font-size:1.1rem}
+:root[data-ui="ios"] .g-btn:hover{background:rgba(120,120,128,.24)}
+:root[data-ui="ios"] .g-foot .btn{border-radius:12px}
+:root[data-ui="ios"] .tx-list li,:root[data-ui="ios"] .pnl div{background:var(--surface);border-radius:10px}
+:root[data-ui="ios"] .sheet-card{background:var(--sheet-bg)!important;border-radius:16px!important}
+@media (max-width:820px){ :root[data-ui="ios"] .sheet-card{border-radius:12px 12px 0 0!important} }
+:root[data-ui="ios"] .sheet-back{background:rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-ui="ios"] .glass-back,:root[data-ui="ios"] .pad-back{background:rgba(0,0,0,.3)}
+/* launch screen: just the icon and the name */
+:root[data-ui="ios"] .splash .ring{display:none}
+:root[data-ui="ios"] .splash-logo .reactor{width:84px;height:84px;filter:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+:root[data-ui="ios"] .splash-name{font-family:var(--display);letter-spacing:-.01em;text-transform:none;font-size:1.8rem;background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)}
+:root[data-ui="ios"] .splash-tag{font-size:.9rem;color:var(--muted);opacity:1}
+:root[data-ui="ios"] .splash-track{height:4px;background:rgba(120,120,128,.2)}
+:root[data-ui="ios"] .splash-track i{background:var(--accent);box-shadow:none}
+:root[data-ui="ios"] .splash-msg{font-size:.8rem;color:var(--muted)}
 
 /* Skin picker (Setup) and quick switch (status bar) */
 .skin-next{background:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);transition:border-color .25s,color .25s}
@@ -2589,6 +2783,11 @@ const views = { overview:viewOverview, budget:withSub("budget", budgetOverview, 
   invest:viewInvest, statement:viewStatement, status:viewStatus, setup:viewSettings };
 function route(){ const h = location.hash.slice(1); return views[h] ? h : "overview"; }
 const SKINS = {
+  auto: { name:"Automatic", tag:"Follows your iPhone: Light by day, Dark when Dark Mode is on.", meta:"#f2f2f7", ios:true },
+  glass: { name:"Light", tag:"Clean white and blue, like the iPhone's own apps.", meta:"#f2f2f7", ios:true, light:true },
+  night: { name:"Dark", tag:"True black and blue, like the iPhone in Dark Mode.", meta:"#000000", ios:true },
+  paper: { name:"Paper & Ink", tag:"Crisp white with black accents.", meta:"#f2f2f7", ios:true, light:true },
+  ivory: { name:"Ivory & Gold", tag:"Warm cream with gold and black.", meta:"#f6f1e7", ios:true, light:true },
   stark:    { name:"Stark Gold",    tag:"Onyx black with gold and emerald. Pages rise in.", meta:"#050605" },
   vault:    { name:"Emerald Vault", tag:"Deep private-bank green with champagne gold. Pages settle in like a vault door.", meta:"#03140d" },
   platinum: { name:"Black Card",    tag:"Midnight with platinum, sapphire and rose gold. Pages glide sideways.", meta:"#06070c" },
@@ -2612,12 +2811,17 @@ function keyOf(el){
   return fs + el.tagName.toLowerCase() + at;
 }
 function skinKey(){ return SKINS[S.settings.skin] ? S.settings.skin : "stark"; }
+/* Automatic follows the phone's Light / Dark setting. */
+const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : { matches:false };
+const skinEff = k => k === "auto" ? (darkMQ.matches ? "night" : "glass") : k;
 function applySkin(){
-  const k = skinKey(), root = document.documentElement;
-  if (applySkin.done === k) return;
-  applySkin.done = k; root.dataset.skin = k;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = SKINS[k].meta;
+  const k = skinKey(), e = skinEff(k), root = document.documentElement;
+  if (applySkin.done === e) return;
+  applySkin.done = e; root.dataset.skin = e; root.dataset.tone = SKINS[e].light ? "light" : "dark";
+  if (SKINS[e].ios) root.dataset.ui = "ios"; else delete root.dataset.ui;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = SKINS[e].meta;
 }
+if (darkMQ.addEventListener) darkMQ.addEventListener("change", () => { if (skinKey() === "auto") render(); });
 function setSkin(k, ev){
   if (!SKINS[k] || k === skinKey()) return;
   const go = () => { S.settings.skin = k; save(); render(); };
